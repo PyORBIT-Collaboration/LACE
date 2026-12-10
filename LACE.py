@@ -1,8 +1,4 @@
 import cppyy, os, math
-#from scipy.special import erfc
-import sys
-
-
 
 
 
@@ -12,10 +8,6 @@ cppyy.add_include_path(current_dir)
 
 
 cppyy.include("rk45_lace.cpp")
-
-#mycpp = cppyy.gbl.Car
-
-
 
 
 class LACE:
@@ -49,7 +41,7 @@ class LACE:
 
         lambda0 = 2 * math.pi * a0 / (dE * alpha_f) #resonant wavelength at the particles rest frame
         inc_angle = math.acos((lambda_laser/(lambda0 * self.gamma) - 1.0)/self.beta) # incidence angle between particle and laser beam
-        print("inc_angle = ", inc_angle * 180 / math.pi)
+        #print("inc_angle = ", inc_angle * 180 / math.pi)
 
         self.phi = inc_angle + math.pi  # angle of rotation of laser from z = {0,0,1} counterclockwise in x - plane
 
@@ -68,7 +60,6 @@ class LACE:
 
 
         self.E0 = 2 * math.sqrt(Ppeak/(math.pi * self.c * self.wx * self.wy * self.eps0 * math.sqrt((1 + 4*self.fx**2/(k2*self.wx**4)) * (1 + 4*self.fy**2/(k2*self.wy**4)))))
-        #print("E0 = ", self.E0)
 
 
     # phase space coordinates of bunch in (m, rad, and eV for dE)
@@ -115,25 +106,12 @@ class LACE:
             + cx * vx * vz * math.sin(2 * self.phi)
             )
 
-        #print("ccc")
-        #print(sz2)
-        #print(c0)
-        #print(c1)
-        #print(c2)
-
-
-
         E0_lab = self.E0 * math.exp(c0 - c1**2 / (4 * c2))   # amplitude of electric field in laboratory frame (V/m)
 
         sigma_t_lab = 1.0/math.sqrt(-2 * c2)                 # rms sigma of laser pulse time in laboratory frame (seconds)
 
 
         t0_lab = - c1 / (2 * c2)                             # time position of peak power of laser pulse in laboratory frame (seconds)
-
-        #print("Elab = ", E0_lab)
-        #print("Elab exp = ", self.E0 * math.exp(c0 + c1*t0_lab + c2*t0_lab**2))
-
-
 
         dw_part = self.ta * self.k * gamma_p * (
             self.c - (vz * math. cos(self.phi) + vx * math.sin(self.phi))
@@ -152,25 +130,6 @@ class LACE:
         E0_part = E0_lab * self.gamma * (1 + self.beta * math.cos(self.phi - math.pi)) / self.Ea    # laser maximum of amplitude in particles rest frame in atomic units
         Am = 0.5 * E0_part * self.mu_dipole
 
-        #print("E0_part ** 2 = ", E0_part ** 2)
-        #print("t0_lab  = ", t0_lab)
-
-        #print ("Gamma_lab = ",Gamma_lab)
-        #print ("sigma_t_lab (E-field) = ",sigma_t_lab)
-
-        #print("sigma_t_lab * vz = ", sigma_t_lab * vz)
-
-        #print()
-        #print ("Am = ",Am)
-        #print ("Gamma_part = ",Gamma_part)
-        #print ("sigma_t_part (E-field) = ",sigma_t_part)
-
-
-        #2.19013e+06 lab frame x=0 pyorbit
-
-        #1.87673e+06 lab frame x=0.001 pyorbit
-        #1672947.9457926508 lab frame LACE calculator x=0.001
-        #print(Am)
         lace_efficiency = cppyy.gbl.LACE_cpp(Am, dw_part, Gamma_part, sigma_t_part)
 
 
