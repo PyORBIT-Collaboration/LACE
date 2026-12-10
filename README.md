@@ -1,10 +1,10 @@
-# Hydrogen Excitation Efficiency Calculator
+# Hydrogen Excitation Efficiency Calculator by Gaussian laser beam
 
 A tool for calculating hydrogen excitation efficiency for both single particles and particle bunches.
 
 ## Prerequisites
 
-This package does not require PyORBIT. Before running the calculator, ensure your environment meets the following requirements:
+This package does not require **PyORBIT**. Before running the calculator, ensure your environment meets the following requirements:
 
 - **Python 3**
 - **C++ Compiler** (e.g., `g++`, `clang`, or MSVC — required by `cppyy` for runtime compilation)
