@@ -31,7 +31,7 @@ python main.py
 ```
 
 ### Bunch Calculation
-To calculate the excitation efficiency for a particle bunch, run:
+To calculate the excitation efficiency for a bunch, run:
 
 ```bash
 python BunchStripping.py
